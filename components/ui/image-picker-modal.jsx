@@ -13,11 +13,7 @@ export default function ImagePickerModal({
       animationType="slide"
       onRequestClose={onClose}
     >
-      <Pressable
-        className="flex-1 justify-end"
-        style={{ backgroundColor: "rgba(0, 0, 0, 0.4)" }}
-        onPress={onClose}
-      >
+      <Pressable className="flex-1 justify-end" onPress={onClose}>
         <Pressable
           className="bg-white rounded-t-3xl"
           onPress={(e) => e.stopPropagation()}
@@ -44,7 +40,10 @@ export default function ImagePickerModal({
           {/* Take Photo Option */}
           <TouchableOpacity
             className="py-5 px-6 border-b border-gray-100 active:bg-gray-50"
-            onPress={onTakePhoto}
+            onPress={() => {
+              onClose();
+              setTimeout(() => onTakePhoto(), 300);
+            }}
           >
             <Text className="text-[17px] font-medium text-gray-900 text-center">
               Take a new photo
@@ -54,7 +53,10 @@ export default function ImagePickerModal({
           {/* Choose from Gallery Option */}
           <TouchableOpacity
             className="py-5 px-6 border-b border-gray-100 active:bg-gray-50"
-            onPress={onChooseGallery}
+            onPress={() => {
+              onClose();
+              setTimeout(() => onChooseGallery(), 300);
+            }}
           >
             <Text className="text-[17px] font-medium text-gray-900 text-center">
               Choose from Gallery

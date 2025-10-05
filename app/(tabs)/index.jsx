@@ -1,13 +1,9 @@
-import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import React from "react";
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import DropdownModal from "../../components/ui/dropdown-modal";
 
 export default function ChatListScreen() {
   const router = useRouter();
-  const [showModal, setShowModal] = useState(false);
 
   const chatBots = [
     {
@@ -76,33 +72,6 @@ export default function ChatListScreen() {
     },
   ];
 
-  const handleNewChat = () => {
-    setShowModal(false);
-    // Navigate to new chat with BioAI bot
-    router.push("/chat/bioAI-bot");
-  };
-
-  const handleCreateBot = () => {
-    setShowModal(false);
-    // Navigate to create bot page
-    router.push("/chat/create-bot");
-  };
-
-  const dropdownOptions = [
-    {
-      id: "new-chat",
-      label: "New Chat",
-      icon: "chatbubble-outline",
-      onPress: handleNewChat,
-    },
-    {
-      id: "create-bot",
-      label: "Create Bot",
-      icon: "construct-outline",
-      onPress: handleCreateBot,
-    },
-  ];
-
   const handleChatPress = (bot) => {
     if (bot.id === 1) {
       router.push("/chat/bioAI-bot");
@@ -110,19 +79,7 @@ export default function ChatListScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      {/* Header */}
-      <View className="flex-row items-center justify-between px-6 py-4">
-        <View />
-        <Text className="text-2xl font-bold">All chats</Text>
-        <TouchableOpacity
-          className="w-8 h-8 items-center justify-center"
-          onPress={() => setShowModal(true)}
-        >
-          <Feather name="plus-circle" size={24} color="black" />
-        </TouchableOpacity>
-      </View>
-
+    <View className="flex-1 bg-white">
       {/* Chat List */}
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         {chatBots.map((bot) => (
@@ -166,14 +123,6 @@ export default function ChatListScreen() {
           </TouchableOpacity>
         ))}
       </ScrollView>
-
-      {/* Dropdown Modal */}
-      <DropdownModal
-        visible={showModal}
-        onClose={() => setShowModal(false)}
-        options={dropdownOptions}
-        title="What would you like to do?"
-      />
-    </SafeAreaView>
+    </View>
   );
 }

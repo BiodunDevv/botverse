@@ -31,7 +31,7 @@ export default function ImageCropScreen() {
   return (
     <SafeAreaView className="flex-1 bg-[#2A2A3E]">
       {/* Header */}
-      <View className="flex-row items-center justify-between px-6 py-4">
+      <View className="flex-row items-center justify-between px-6 py-2">
         <TouchableOpacity
           onPress={() => router.back()}
           className="w-10 h-10 items-center justify-center -ml-2"

@@ -41,11 +41,7 @@ export default function DropdownModal({
       animationType="slide"
       onRequestClose={onClose}
     >
-      <Pressable
-        className="flex-1 justify-end"
-        style={{ backgroundColor: "rgba(0, 0, 0, 0.4)" }}
-        onPress={onClose}
-      >
+      <Pressable className="flex-1 justify-end" onPress={onClose}>
         <Pressable
           className="bg-white rounded-t-3xl"
           onPress={(e) => e.stopPropagation()}
